@@ -1,10 +1,13 @@
 #pragma once
 struct VMFHeader
 {
+	unsigned version = 1;
 	unsigned vertCount;
 	unsigned indexCount;
-	float	 objectRadius;
-	float centrePointX;
-	float centrePointY;
-	float centrePointZ;
+	float minBoundingPointX;
+	float minBoundingPointY;
+	float minBoundingPointZ;
+	float maxBoundingPointX;
+	float maxBoundingPointY;
+	float maxBoundingPointZ;;
 };

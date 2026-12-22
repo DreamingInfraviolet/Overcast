@@ -125,7 +125,7 @@ void OpenGLClass::initialiseContextSettings()
 	glDepthFunc(GL_LESS);
 	glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
 #ifdef GL_DEBUG_MODE
-	glDebugMessageCallback(debugCallbackARB, stderr);
+	//glDebugMessageCallback(debugCallbackARB, stderr);
 	glEnable(GL_DEBUG_OUTPUT);
 #endif
 	glClearDepth(1.f);

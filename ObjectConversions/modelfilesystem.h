@@ -44,13 +44,8 @@ Special path
 
 /////////////////////////////////
 New binary object file structure:
-Vert count		      - uint
-Vet collision count   - uint
-UV count		      - uint
-Normal count	      - uint
-Indices count		  - uint
+Header
 Vert values		      - float
-Vert collision values - float
 UV values		      - float
 Normal values	   	  - float
 Indices				  - sizeof (ElementIndexType);

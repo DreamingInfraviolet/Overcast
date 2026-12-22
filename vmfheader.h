@@ -1,12 +1,13 @@
 #pragma once
-
-/**The VMP model format header struct to be used when loading models.*/
 struct VMFHeader
 {
+	unsigned version = 1;
 	unsigned vertCount;
 	unsigned indexCount;
-	float	 objectRadius;
-	float centrePointX;
-	float centrePointY;
-	float centrePointZ;
+	float minBoundingPointX;
+	float minBoundingPointY;
+	float minBoundingPointZ;
+	float maxBoundingPointX;
+	float maxBoundingPointY;
+	float maxBoundingPointZ;;
 };

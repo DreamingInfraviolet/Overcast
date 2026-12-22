@@ -4,6 +4,8 @@
 #include "OpenGLClass.h"
 #include "guitext.h"
 
+//Just a friendly reminder to possibly update the object importer ^^
+
 Graphics::Graphics()
 {
 	openglclass = nullptr;

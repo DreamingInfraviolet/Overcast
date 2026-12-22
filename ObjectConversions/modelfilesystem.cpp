@@ -136,8 +136,17 @@ namespace FileSystem
 					const aiVector3D* pNormal = &(mesh->mNormals[p]);
 					const aiVector3D* pTexCoord = (mesh->HasTextureCoords(0)) ? &(mesh->mTextureCoords[0][p]) : &Zero3D;
 
-					vertices.push_back(Vertex3D(pPos->x, pPos->y, pPos->z, pNormal->x, pNormal->y, pNormal->z,
-						pTexCoord->x, pTexCoord->y));
+					Vertex3D newVert = Vertex3D(pPos->x, pPos->y, pPos->z, pNormal->x, pNormal->y, pNormal->z, pTexCoord->x, pTexCoord->y);
+
+					minBoundingPointX = min(minBoundingPointX, newVert.x);
+					minBoundingPointY = min(minBoundingPointY, newVert.y);
+					minBoundingPointZ = min(minBoundingPointZ, newVert.z);
+
+					maxBoundingPointX = max(minBoundingPointX, newVert.x);
+					maxBoundingPointY = max(minBoundingPointY, newVert.y);
+					maxBoundingPointZ = max(minBoundingPointZ, newVert.z);
+
+					vertices.push_back(newVert);
 				}
 
 
@@ -156,16 +165,6 @@ namespace FileSystem
 		}
 
 
-		float centrePointX = (minBoundingPointX + maxBoundingPointX) / 2.f;
-		float centrePointY = (minBoundingPointY + maxBoundingPointY) / 2.f;
-		float centrePointZ = (minBoundingPointZ + maxBoundingPointZ) / 2.f;
-
-		float objectRadius = sqrt(
-			(minBoundingPointX - maxBoundingPointX)*(minBoundingPointX - maxBoundingPointX) +
-			(minBoundingPointY - maxBoundingPointY)*(minBoundingPointY - maxBoundingPointY) +
-			(minBoundingPointZ - maxBoundingPointZ)*(minBoundingPointZ - maxBoundingPointZ)
-			);
-
 
 		unsigned int vertexCount = vertices.size();
 		unsigned int indexCount = indices.size();
@@ -173,10 +172,12 @@ namespace FileSystem
 		VMFHeader header;
 		header.vertCount = vertexCount;
 		header.indexCount = indexCount;
-		header.objectRadius = objectRadius;
-		header.centrePointX = centrePointX;
-		header.centrePointY = centrePointY;
-		header.centrePointZ = centrePointZ;
+		header.minBoundingPointX = minBoundingPointX;
+		header.minBoundingPointY = minBoundingPointY;
+		header.minBoundingPointZ = minBoundingPointZ;
+		header.maxBoundingPointX = maxBoundingPointX;
+		header.maxBoundingPointY = maxBoundingPointY;
+		header.maxBoundingPointZ = maxBoundingPointZ;
 
 		ofstream OutputFile;
 		string newPath = fileLocation;
